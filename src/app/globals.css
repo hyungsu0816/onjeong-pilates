@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm ivory base + deep sage-green brand + honey accent */
+    --background: 40 33% 97%;        /* #FBF9F5 warm ivory */
+    --foreground: 30 9% 15%;         /* #2B2723 warm black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 9% 15%;
+
+    --muted: 38 24% 92%;             /* #F1ECE3 oat surface */
+    --muted-foreground: 33 8% 40%;   /* #6B6459 */
+
+    --primary: 108 12% 27%;          /* #404B3C deep sage green */
+    --primary-hover: 110 13% 21%;    /* #2F3B31 */
+    --primary-foreground: 40 33% 97%;
+
+    --secondary: 38 24% 92%;
+    --secondary-foreground: 108 12% 27%;
+
+    --accent: 34 45% 52%;            /* #BE8A4E honey */
+    --accent-foreground: 40 33% 97%;
+
+    --sage: 96 11% 61%;              /* #93A088 */
+
+    --border: 36 24% 87%;            /* #E7E0D4 warm border */
+    --input: 36 24% 87%;
+    --ring: 34 45% 52%;              /* honey focus ring */
+
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-accent/20 text-foreground;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+    word-break: keep-all;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
