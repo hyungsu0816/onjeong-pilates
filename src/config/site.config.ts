@@ -10,7 +10,7 @@ export const siteConfig: SiteConfig = {
   tagline: "따뜻한 케어와 전문성이 함께하는 프리미엄 필라테스",
   description:
     "온정필라테스는 1:1 맞춤 지도와 따뜻한 케어로 몸의 균형을 되찾도록 돕는 프리미엄 필라테스 스튜디오입니다. 방문 상담으로 나에게 맞는 프로그램을 확인해 보세요.",
-  url: "https://onjeong-pilates.example.com",
+  url: "https://onjeong-pilates.vercel.app",
 
   phone: "010-7543-4323",
   phoneHref: "tel:01075434323",
