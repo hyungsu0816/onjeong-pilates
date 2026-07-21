@@ -1,6 +1,7 @@
 "use client";
 
-import { Phone, MessageCircle, CalendarCheck, ArrowUp } from "lucide-react";
+import { useRef, useState } from "react";
+import { Phone, MessageCircle, CalendarCheck, ArrowUp, Volume2, VolumeX } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 
 const actions = [
@@ -31,11 +32,46 @@ const LABEL_CLASS =
   "text-sm font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100";
 
 export function QuickActions() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const toggleBgm = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      audio.pause();
+    } else {
+      audio.play().catch(() => {});
+    }
+    setIsPlaying((v) => !v);
+  };
+
   return (
     <div
       className="fixed bottom-6 right-4 z-40 flex flex-col items-end gap-2.5 sm:right-6"
       aria-label="빠른 문의"
     >
+      {siteConfig.bgmSrc && (
+        <>
+          {/* 자동재생 없음 — 방문자가 버튼을 눌러야 재생됩니다 */}
+          <audio ref={audioRef} src={siteConfig.bgmSrc} loop preload="none" />
+          <button
+            type="button"
+            onClick={toggleBgm}
+            aria-label={isPlaying ? "배경음악 끄기" : "배경음악 켜기"}
+            aria-pressed={isPlaying}
+            className={`${BUTTON_BASE} border border-border bg-card text-foreground hover:border-accent/40`}
+          >
+            {isPlaying ? (
+              <Volume2 className="size-5 shrink-0 text-accent" aria-hidden />
+            ) : (
+              <VolumeX className="size-5 shrink-0 text-accent" aria-hidden />
+            )}
+            <span className={LABEL_CLASS}>{isPlaying ? "음악 끄기" : "음악 켜기"}</span>
+          </button>
+        </>
+      )}
+
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

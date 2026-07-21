@@ -41,4 +41,7 @@ export interface SiteConfig {
   seoKeywords: string[];
   /** 브라우저 테마 컬러 (모바일 주소창 색상) — globals.css의 --background와 동일하게 맞추세요 */
   themeColor: string;
+
+  /** 배경음악 파일 경로 (선택). 비워두면 재생 버튼이 표시되지 않습니다. 자동재생은 하지 않고, 방문자가 버튼을 눌러야 재생됩니다. */
+  bgmSrc?: string;
 }

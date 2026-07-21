@@ -34,4 +34,6 @@ export const siteConfig: SiteConfig = {
   seoTitleSuffix: "프리미엄 필라테스 스튜디오",
   seoKeywords: ["필라테스", "1:1 필라테스", "재활 필라테스", "체형교정", "프리미엄 필라테스"],
   themeColor: "#FBF9F5",
+
+  bgmSrc: "/audio/bgm.mp3",
 };
