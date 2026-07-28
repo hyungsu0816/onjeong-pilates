@@ -70,7 +70,7 @@ export function Instructor() {
           {instructor.credentialGroups.map((group) => (
             <div
               key={group.category}
-              className="rounded-lg border border-border bg-card p-6"
+              className="min-w-0 rounded-lg border border-border bg-card p-6"
             >
               <div className="mb-4 flex items-center gap-2.5">
                 <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/[12%] text-accent">

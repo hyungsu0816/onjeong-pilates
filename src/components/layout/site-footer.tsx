@@ -67,6 +67,9 @@ export function SiteFooter() {
       <div className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
         © {year} {siteConfig.name}. All rights reserved.
       </div>
+
+      {/* 모바일 하단 고정 바에 가려지지 않도록 확보하는 여백 */}
+      <div aria-hidden className="h-20 sm:hidden" />
     </Section>
   );
 }

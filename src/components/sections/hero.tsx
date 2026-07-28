@@ -48,7 +48,7 @@ export function Hero() {
       </div>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/[45%] to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/90 to-background/60 lg:bg-gradient-to-r lg:from-background lg:via-background/[45%] lg:to-transparent"
       />
 
       <div className="container pb-6 md:pb-8 lg:pb-10">
