@@ -4,6 +4,7 @@ import { Noto_Serif_KR } from "next/font/google";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { QuickActions } from "@/components/layout/quick-actions";
+import { EditorMode } from "@/components/editor/editor-mode";
 import { siteConfig } from "@/config/site.config";
 import "./globals.css";
 
@@ -105,6 +106,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <SiteFooter />
         <QuickActions />
+        <EditorMode />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
