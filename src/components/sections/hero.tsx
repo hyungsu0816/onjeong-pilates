@@ -1,13 +1,9 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 import { heroContent } from "@/content/hero";
 import { CtaButton } from "@/components/shared/cta-button";
 import { Eyebrow } from "@/components/shared/eyebrow";
-import { easeSoft } from "@/lib/motion";
 
 /**
  * ▼ 제목 크기 / 행간(줄간격) 수정은 아래 값만 바꾸면 됩니다 ▼
@@ -17,16 +13,10 @@ import { easeSoft } from "@/lib/motion";
 const HERO_TITLE_SIZE = "text-3xl sm:text-4xl lg:text-5xl";
 const HERO_TITLE_LEADING = "leading-[1.4] sm:leading-[1.4] lg:leading-[1.4]";
 
-export function Hero() {
-  const container = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } },
-  };
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: easeSoft } },
-  };
+/** 순차 등장 간격 — CSS 애니메이션이라 JS가 없어도 동작한다 */
+const stagger = (i: number) => ({ animationDelay: `${0.1 + i * 0.14}s` });
 
+export function Hero() {
   return (
     <section
       id="top"
@@ -52,29 +42,24 @@ export function Hero() {
       />
 
       <div className="container pb-6 md:pb-8 lg:pb-10">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="flex max-w-2xl flex-col items-start gap-6 text-left"
-        >
-          <motion.div variants={item}>
+        <div className="flex max-w-2xl flex-col items-start gap-6 text-left">
+          <div className="animate-fade-up" style={stagger(0)}>
             <Eyebrow>{siteConfig.nameEn}</Eyebrow>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            variants={item}
+          <h1
             id="hero-heading"
-            className={`${HERO_TITLE_SIZE} ${HERO_TITLE_LEADING} font-semibold tracking-tight text-foreground`}
+            style={stagger(1)}
+            className={`${HERO_TITLE_SIZE} ${HERO_TITLE_LEADING} animate-fade-up font-semibold tracking-tight text-foreground`}
           >
             {heroContent.heading}
             <br />
             <span className="text-primary">{heroContent.headingAccent}</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={item}
-            className="text-lg leading-relaxed text-muted-foreground"
+          <p
+            style={stagger(2)}
+            className="animate-fade-up text-lg leading-relaxed text-muted-foreground"
           >
             {heroContent.subtext.map((line, i) => (
               <span key={line}>
@@ -82,9 +67,12 @@ export function Hero() {
                 {line}
               </span>
             ))}
-          </motion.p>
+          </p>
 
-          <motion.div variants={item} className="mt-3 flex flex-wrap gap-4">
+          <div
+            style={stagger(3)}
+            className="mt-3 flex animate-fade-up flex-wrap gap-4"
+          >
             <CtaButton href={siteConfig.bookingUrl} size="xl">
               방문 상담 예약
             </CtaButton>
@@ -97,8 +85,8 @@ export function Hero() {
               <MessageCircle aria-hidden />
               1:1 상담
             </CtaButton>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );
